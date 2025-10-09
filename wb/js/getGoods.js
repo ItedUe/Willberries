@@ -8,7 +8,7 @@ const getGoods = () =>{
         .then((res) => res.json())
 
         .then((data) =>{
-            localStorage.setItem(name, JSON.stringify(data))
+            localStorage.setItem(name, JSON.stringify(data.filter(item => item.gender === name)))
             const dataJSON = JSON.parse(localStorage.getItem(name))
             console.log(dataJSON)
         })
@@ -18,7 +18,7 @@ const getGoods = () =>{
     links.forEach((link) => {
         link.addEventListener('click', (event) =>{
             event.preventDefault()
-            let name = event.target.innerText
+            let name = event.target.innerHTML
             getData(name)            
         })
     })
