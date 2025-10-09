@@ -1,20 +1,43 @@
 const getGoods = () =>{
 
-    const links = document.querySelector('.navigation-link')
+    const links = document.querySelectorAll('.navigation-link')
 
-    console.log(links)
-
-
-    const getGata = () => (
+    const getData = (name) => (
         fetch("https://lessons-fd72f-default-rtdb.firebaseio.com/db.json")
 
         .then((res) => res.json())
 
         .then((data) =>{
-            console.log(data)
+            localStorage.setItem(name, JSON.stringify(data))
+            const dataJSON = JSON.parse(localStorage.getItem(name))
+            console.log(dataJSON)
         })
     )
     
+
+    links.forEach((link) => {
+        link.addEventListener('click', (event) =>{
+            event.preventDefault()
+            let name = event.target.innerText
+            getData(name)            
+        })
+    })
+
+
+
+
+
+
+    // localStorage.setItem('Goods',JSON.stringify([1,2,3,4,5,6]))
+    // const Goods = JSON.parse(localStorage.getItem('Goods'))
+    // console.log(Goods)
+
+
+
+
+
+    // localStorage.removeItem('Goods')
+    // console.log(localStorage)
 }
 
 getGoods()
