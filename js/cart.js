@@ -7,6 +7,7 @@ const cart = function () {
     const modalForm = document.querySelector(".modal-form")
 
 
+
     const deleteCartItem = (id) => {
         const cart = JSON.parse(localStorage.getItem('cart'))  
         
@@ -18,6 +19,8 @@ const cart = function () {
         localStorage.setItem('cart', JSON.stringify(newCart))
         renderCartGoods(JSON.parse(localStorage.getItem('cart')) )
         if (localStorage.getItem('cart') === "[]") {
+            const TotalPrice = document.querySelector(".card-table__total")
+            TotalPrice.innerHTML = `<th class="card-table__total" colspan="2">0</th>`
             localStorage.removeItem('cart')
         }
     }
@@ -83,7 +86,11 @@ const cart = function () {
     
     const renderCartGoods = (goods) => {
         cartTable.innerHTML = ''
+        let total = 0
+        
         goods.forEach(good => {
+            let total2 = 0
+            
             const tr = document.createElement('tr')
             tr.innerHTML = `
                 <tr>
@@ -92,11 +99,10 @@ const cart = function () {
 						<td><button class="cart-btn-minus"">-</button></td>
 						<td>${good.count}</td>
 						<td><button class="cart-btn-plus"">+</button></td>
-						<td>${+good.price * +good.count}$</td>
+						<td>${total2 = (+good.price * +good.count)}$</td>
 						<td><button class="cart-btn-delete"">x</button></td>
 					</tr>
             `
-
             cartTable.append(tr)
 
 
@@ -109,7 +115,8 @@ const cart = function () {
                     deleteCartItem(good.id)
                 }
             })
-
+            const TotalPrice = document.querySelector(".card-table__total")
+            TotalPrice.innerHTML = `<th class="card-table__total" colspan="2">${total = total + total2}</th>`
         })
     }
 
@@ -130,6 +137,7 @@ const cart = function () {
         })
     }
 
+    
     modalForm.addEventListener('submit', (e) => {
         e.preventDefault()
         sendForm()
