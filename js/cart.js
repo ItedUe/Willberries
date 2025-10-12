@@ -6,6 +6,7 @@ const cart = function () {
     const cartTable = document.querySelector(".cart-table__goods")
     const modalForm = document.querySelector(".modal-form")
 
+
     const deleteCartItem = (id) => {
         const cart = JSON.parse(localStorage.getItem('cart'))  
         
@@ -16,6 +17,9 @@ const cart = function () {
 
         localStorage.setItem('cart', JSON.stringify(newCart))
         renderCartGoods(JSON.parse(localStorage.getItem('cart')) )
+        if (localStorage.getItem('cart') === "[]") {
+            localStorage.removeItem('cart')
+        }
     }
     
     const plusCartItem = (id) => {
@@ -36,8 +40,13 @@ const cart = function () {
         const cart = JSON.parse(localStorage.getItem('cart'))  
          const newCart = cart.map(good => {
                 if(good.id === id){
-                    if (good.count > 0) {
+                    console.log(good.count)
+                    if (good.count > 1) {
                         good.count--
+                    }else if(good.count <= 1){
+                        good.count--
+                        deleteCartItem(good.id)
+                        Exit();
                     }
                     
                 }
@@ -169,6 +178,10 @@ const cart = function () {
             }
         })
     }
+
+    
+
+    
 
 
 }
